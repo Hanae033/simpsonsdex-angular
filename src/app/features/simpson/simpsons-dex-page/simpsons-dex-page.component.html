@@ -1,0 +1,40 @@
+<div class="page-container">
+
+  <header class="page-header">
+    <h1>🍩 SimpsonsDex</h1>
+    <p class="subtitle">Enciclopedia del universo Los Simpsons</p>
+  </header>
+
+  <div class="actions-bar">
+    <span class="total-badge">{{ personajes.length }} personaje(s)</span>
+    <button class="btn-primary" (click)="abrirModal()">➕ Añadir personaje</button>
+  </div>
+
+  <!-- Lista de personajes -->
+  <div class="personajes-grid" *ngIf="personajes.length > 0; else sinPersonajes">
+    <div class="personaje-card" *ngFor="let p of personajes">
+      <div class="tipo-badge">{{ p.tipo }}</div>
+      <h3>{{ p.nombre }}</h3>
+      <p><strong>Pelo:</strong> {{ p.color_de_pelo }}</p>
+    </div>
+  </div>
+
+  <ng-template #sinPersonajes>
+    <div class="empty-state">
+      <p>No hay personajes registrados.</p>
+      <button class="btn-primary" (click)="abrirModal()">Añade el primero</button>
+    </div>
+  </ng-template>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" *ngIf="mostrarModal" (click)="cerrarModal()">
+    <div class="modal-window" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h2>Nuevo Personaje</h2>
+        <button class="btn-close" (click)="cerrarModal()">✕</button>
+      </div>
+      <app-nuevo-personaje (cerrado)="cerrarModal()"></app-nuevo-personaje>
+    </div>
+  </div>
+
+</div>

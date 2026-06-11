@@ -1,0 +1,48 @@
+<form (ngSubmit)="guardar()" #f="ngForm">
+
+  <div class="error-alert" *ngIf="errorMensaje">⚠️ {{ errorMensaje }}</div>
+
+  <div class="form-group">
+    <label>Nombre del personaje</label>
+    <!-- ⚠️ name="nombre" OBLIGATORIO para que ngModel funcione -->
+    <input type="text"
+           [(ngModel)]="nombre"
+           name="nombre"
+           placeholder="Ej: Homer, Bart, Lisa..."
+           [disabled]="guardando">
+  </div>
+
+  <div class="form-group">
+    <label>Tipo o categoría</label>
+    <select [(ngModel)]="tipo" name="tipo" [disabled]="guardando">
+      <option value="">-- Selecciona tipo --</option>
+      <option value="Familiar">👨‍👩‍👧‍👦 Familiar</option>
+      <option value="Amigo">🤝 Amigo</option>
+      <option value="Jefe">💼 Jefe</option>
+      <option value="Vecino">🏠 Vecino</option>
+      <option value="Enemigo">😈 Enemigo</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Color de pelo</label>
+    <!-- ⚠️ name="color_de_pelo" debe coincidir con la variable del .ts -->
+    <input type="text"
+           [(ngModel)]="color_de_pelo"
+           name="color_de_pelo"
+           placeholder="Ej: Amarillo, Azul, Gris..."
+           [disabled]="guardando">
+  </div>
+
+  <div class="form-actions">
+    <!-- type="submit" activa el (ngSubmit) -->
+    <button type="submit" class="btn-guardar" [disabled]="guardando">
+      {{ guardando ? '⏳ Guardando...' : '💾 Guardar' }}
+    </button>
+    <!-- type="button" NO activa el submit -->
+    <button type="button" class="btn-cancelar" (click)="cancelar()" [disabled]="guardando">
+      Cancelar
+    </button>
+  </div>
+
+</form>
